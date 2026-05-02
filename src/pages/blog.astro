@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { articles, categoryGroups } from '../utils/articles';
+---
+
+<Layout title="Blog" description="Artículos, guías y consejos sobre simracing: configuración, comparativas, mantenimiento y trucos para mejorar tu experiencia y tus tiempos.">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+    <div class="text-center mb-8 md:mb-12">
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+        <span class="bg-gradient-to-r from-cyan-500 to-blue-600 dark:from-cyan-400 dark:to-blue-500 bg-clip-text text-transparent">Blog</span>
+      </h1>
+      <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+        Artículos, guías y consejos sobre simracing para ayudarte a mejorar tu experiencia y tu setup.
+      </p>
+    </div>
+
+    <div x-data={`{
+      langFilter: 'all',
+      categoryFilter: 'all',
+      articles: ${JSON.stringify(articles)},
+      categoryGroups: ${JSON.stringify(categoryGroups)},
+      get filtered() {
+        return this.articles.filter(a => {
+          const langOk = this.langFilter === 'all' || a.lang === this.langFilter;
+          const catOk = this.categoryFilter === 'all'
+            || (this.categoryGroups[this.categoryFilter] || [this.categoryFilter]).includes(a.category);
+          return langOk && catOk;
+        });
+      }
+    }`}>
+
+      <!-- Filters -->
+      <div class="space-y-3 mb-8">
+        <div class="flex flex-wrap justify-center items-center gap-2">
+          <span class="text-xs uppercase tracking-wider text-gray-500 mr-1">Idioma:</span>
+          <button @click="langFilter='all'" :class="langFilter==='all' ? 'bg-cyan-500 text-white' : 'bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-700'" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-colors">Todos</button>
+          <button @click="langFilter='es'" :class="langFilter==='es' ? 'bg-cyan-500 text-white' : 'bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-700'" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-colors">🇪🇸 Español</button>
+          <button @click="langFilter='en'" :class="langFilter==='en' ? 'bg-cyan-500 text-white' : 'bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-700'" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-colors">🇬🇧 English</button>
+        </div>
+
+        <div class="flex flex-wrap justify-center items-center gap-2">
+          <span class="text-xs uppercase tracking-wider text-gray-500 mr-1">Categoría:</span>
+          <button @click="categoryFilter='all'" :class="categoryFilter==='all' ? 'bg-cyan-500 text-white' : 'bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-700'" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-colors">Todas</button>
+          <template x-for="cat in Object.keys(categoryGroups)" :key="cat">
+            <button @click="categoryFilter = cat" :class="categoryFilter === cat ? 'bg-cyan-500 text-white' : 'bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-700'" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-colors" x-text="cat"></button>
+          </template>
+        </div>
+      </div>
+
+      <!-- Article grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <template x-for="article in filtered" :key="article.id">
+          <a :href="'/blog/' + article.id" class="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden hover:border-cyan-500/40 hover:-translate-y-1 transition-all group flex flex-col">
+            <div class="relative h-48 overflow-hidden bg-gradient-to-br from-cyan-100 to-blue-100 dark:from-cyan-900/30 dark:to-blue-900/30">
+              <img :src="article.image" :alt="article.title" loading="lazy"
+                @error="$event.target.style.display='none'"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute top-3 left-3">
+                <span class="px-2 py-1 text-xs bg-white/90 dark:bg-black/70 backdrop-blur-sm text-gray-900 dark:text-white rounded font-medium" x-text="article.category"></span>
+              </div>
+              <div class="absolute top-3 right-3">
+                <span class="px-2 py-1 text-xs bg-white/90 dark:bg-black/70 backdrop-blur-sm text-gray-900 dark:text-white rounded font-medium" x-text="article.lang === 'es' ? '🇪🇸' : '🇬🇧'"></span>
+              </div>
+            </div>
+
+            <div class="p-5 sm:p-6 flex flex-col flex-1">
+              <div class="flex items-center justify-between mb-3 text-xs text-gray-500">
+                <span x-text="article.readTime + ' de lectura'"></span>
+                <span x-text="article.lang === 'es' ? 'Español' : 'English'" class="uppercase"></span>
+              </div>
+              <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-2 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors" x-text="article.title"></h2>
+              <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-1" x-text="article.excerpt"></p>
+              <span class="text-cyan-600 dark:text-cyan-400 text-sm font-medium mt-auto">Leer artículo →</span>
+            </div>
+          </a>
+        </template>
+      </div>
+
+      <div x-show="filtered.length === 0" class="text-center py-12 text-gray-500 dark:text-gray-400">
+        <p>No hay artículos con esos filtros.</p>
+        <button @click="langFilter='all'; categoryFilter='all'" class="mt-3 text-cyan-600 dark:text-cyan-400 hover:underline">Limpiar filtros</button>
+      </div>
+    </div>
+
+    <div class="mt-12 bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-6 sm:p-8">
+      <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-3">¿Quieres más contenido?</h2>
+      <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 mb-6">
+        Estamos trabajando en nuevos artículos. Si tienes alguna sugerencia o quieres que tratemos algún tema específico, no dudes en contactar con nosotros.
+      </p>
+      <a href="mailto:apexrig2026@gmail.com" class="inline-flex items-center px-6 py-3 bg-cyan-500 hover:bg-cyan-600 text-white font-semibold rounded-lg transition-colors">
+        Contactar
+      </a>
+    </div>
+  </div>
+</Layout>

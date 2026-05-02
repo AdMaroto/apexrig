@@ -1,0 +1,6 @@
+services:
+  scraper:
+    build: .
+    init: true
+    volumes:
+      - ../../public/products:/app/output

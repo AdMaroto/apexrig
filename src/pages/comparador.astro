@@ -1,0 +1,216 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const categories = [
+  { id: 'volante', name: 'Volantes', icon: '🎮' },
+  { id: 'pedales', name: 'Pedales', icon: '🦶' },
+  { id: 'cockpit', name: 'Cockpits', icon: '🪑' },
+  { id: 'accesorio', name: 'Accesorios', icon: '🔧' }
+];
+
+const specs = {
+  volante: [
+    { key: 'force', label: 'Fuerza', better: 'higher', unit: 'Nm' },
+    { key: 'type', label: 'Tecnología', better: ['Direct Drive', 'Belt Drive'] },
+    { key: 'level', label: 'Nivel', better: ['Profesional', 'Intermedio', 'Principiante'] }
+  ],
+  pedales: [
+    { key: 'loadCell', label: 'Load Cell', better: 'higher', unit: 'kg' },
+    { key: 'brake', label: 'Tipo de freno', better: ['Progresivo', 'Estándar'] },
+    { key: 'level', label: 'Nivel', better: ['Profesional', 'Intermedio', 'Principiante'] }
+  ],
+  cockpit: [
+    { key: 'material', label: 'Material', better: ['Aluminio', 'Acero', 'Tela/Acero'] },
+    { key: 'foldable', label: 'Plegable', better: ['Sí', 'No'] },
+    { key: 'level', label: 'Nivel', better: ['Profesional', 'Intermedio', 'Principiante'] }
+  ],
+  accesorio: [
+    { key: 'type', label: 'Tipo', better: [] },
+    { key: 'portability', label: 'Portabilidad', better: ['Alta', 'Media', 'Baja'] }
+  ]
+};
+
+const items = {
+  volante: [
+    { id: 'g923', name: 'Logitech G923', url: 'https://www.amazon.es/dp/B07W7KFFFF?tag=domotica038-21', level: 'Principiante', specs: { force: 2.3, type: 'Belt Drive', level: 'Principiante' } },
+    { id: 't300', name: 'Thrustmaster T300 RS GT', url: 'https://www.amazon.es/dp/B01HRYFODO?tag=domotica038-21', level: 'Intermedio', specs: { force: 4, type: 'Belt Drive', level: 'Intermedio' } },
+    { id: 'csldd', name: 'Fanatec CSL DD', url: 'https://www.amazon.es/dp/B0FJFMNP4M?tag=domotica038-21', level: 'Intermedio', specs: { force: 5, type: 'Direct Drive', level: 'Intermedio' } },
+    { id: 'cslelite', name: 'Fanatec CSL Elite', url: 'https://www.amazon.es/dp/B0F94B7PTB?tag=domotica038-21', level: 'Intermedio', specs: { force: 8, type: 'Direct Drive', level: 'Intermedio' } }
+  ],
+  pedales: [
+    { id: 'raceline', name: 'Thrustmaster Raceline', url: 'https://www.amazon.es/dp/B0DPXFT28V?tag=domotica038-21', level: 'Intermedio', specs: { loadCell: 25, brake: 'Progresivo', level: 'Intermedio' } },
+    { id: 'v3', name: 'Fanatec ClubSport V3', url: 'https://www.amazon.es/dp/B06XW2HZ89?tag=domotica038-21', level: 'Intermedio', specs: { loadCell: 90, brake: 'Progresivo', level: 'Intermedio' } },
+    { id: 'sprint', name: 'Heusinkveld Sprint', url: 'https://www.amazon.es/dp/B0CPD3PLRJ?tag=domotica038-21', level: 'Profesional', specs: { loadCell: 45, brake: 'Progresivo', level: 'Profesional' } }
+  ],
+  cockpit: [
+    { id: 'playseat', name: 'Playseat Challenge', url: 'https://www.amazon.es/dp/B09MKT7PRZ?tag=domotica038-21', level: 'Principiante', specs: { material: 'Tela/Acero', foldable: 'Sí', level: 'Principiante' } },
+    { id: 'simpro', name: 'Sim Pro GT Essentials', url: 'https://www.amazon.es/dp/B083JW5YKM?tag=domotica038-21', level: 'Principiante', specs: { material: 'Acero', foldable: 'No', level: 'Principiante' } },
+    { id: 'gtomega', name: 'GT Omega Artemis', url: 'https://www.amazon.es/dp/B07FY342LV?tag=domotica038-21', level: 'Intermedio', specs: { material: 'Acero', foldable: 'No', level: 'Intermedio' } },
+    { id: 'nlrelite', name: 'Next Level GT Elite', url: 'https://www.amazon.es/dp/B07KFY7TKC?tag=domotica038-21', level: 'Intermedio', specs: { material: 'Aluminio', foldable: 'No', level: 'Intermedio' } }
+  ],
+  accesorio: [
+    { id: 'wheelstand', name: 'NLR Wheel Stand', url: 'https://www.amazon.es/dp/B09KZRRJ9Y?tag=domotica038-21', level: 'Principiante', specs: { type: 'Soporte volante', portability: 'Alta' } },
+    { id: 'handbrake', name: 'Thrustmaster Handbrake', url: 'https://www.amazon.es/dp/B0CV47G5F5?tag=domotica038-21', level: 'Intermedio', specs: { type: 'Freno mano', portability: 'Media' } },
+    { id: 'titanevo', name: 'Secretlab Titan Evo', url: 'https://www.amazon.es/dp/B0B3RH59X8?tag=domotica038-21', level: 'Intermedio', specs: { type: 'Silla', portability: 'Baja' } },
+    { id: 'led', name: 'PAUTIX LED RGB', url: 'https://www.amazon.es/dp/B0DGKFC7B8?tag=domotica038-21', level: 'Principiante', specs: { type: 'Iluminación', portability: 'Alta' } }
+  ]
+};
+---
+
+<Layout title="Comparador" description="Compara dos productos de simracing lado a lado: volantes, pedales, cockpits y accesorios. Especificaciones técnicas detalladas con ganador por característica.">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+    <div class="text-center mb-8 md:mb-12">
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+        <span class="bg-gradient-to-r from-cyan-500 to-blue-600 dark:from-cyan-400 dark:to-blue-500 bg-clip-text text-transparent">Comparador</span>
+      </h1>
+      <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+        Selecciona dos productos de la misma categoría y compara sus especificaciones lado a lado.
+      </p>
+    </div>
+
+    <div x-data={`{
+      category: 'volante',
+      productA: 'g923',
+      productB: 'csldd',
+      items: ${JSON.stringify(items)},
+      specs: ${JSON.stringify(specs)},
+
+      get categoryItems() { return this.items[this.category] || []; },
+      get specList() { return this.specs[this.category] || []; },
+      get itemA() { return this.categoryItems.find(i => i.id === this.productA); },
+      get itemB() { return this.categoryItems.find(i => i.id === this.productB); },
+
+      changeCategory(cat) {
+        this.category = cat;
+        const list = this.items[cat] || [];
+        this.productA = list[0] ? list[0].id : '';
+        this.productB = list[1] ? list[1].id : (list[0] ? list[0].id : '');
+      },
+
+      compareSpec(spec, valA, valB) {
+        if (valA === valB) return 0;
+        if (spec.better === 'higher') {
+          const a = parseFloat(valA), b = parseFloat(valB);
+          if (isNaN(a) || isNaN(b)) return 0;
+          return a > b ? -1 : 1;
+        }
+        if (spec.better === 'lower') {
+          const a = parseFloat(valA), b = parseFloat(valB);
+          if (isNaN(a) || isNaN(b)) return 0;
+          return a < b ? -1 : 1;
+        }
+        if (Array.isArray(spec.better) && spec.better.length) {
+          const ia = spec.better.indexOf(valA);
+          const ib = spec.better.indexOf(valB);
+          if (ia === -1 && ib === -1) return 0;
+          if (ia === -1) return 1;
+          if (ib === -1) return -1;
+          return ia < ib ? -1 : 1;
+        }
+        return 0;
+      },
+
+      formatValue(spec, val) {
+        if (val === undefined || val === null || val === '') return '—';
+        return spec.unit ? val + ' ' + spec.unit : val;
+      },
+
+      get scoreA() {
+        if (!this.itemA || !this.itemB) return 0;
+        return this.specList.filter(s => this.compareSpec(s, this.itemA.specs[s.key], this.itemB.specs[s.key]) < 0).length;
+      },
+      get scoreB() {
+        if (!this.itemA || !this.itemB) return 0;
+        return this.specList.filter(s => this.compareSpec(s, this.itemA.specs[s.key], this.itemB.specs[s.key]) > 0).length;
+      }
+    }`} class="space-y-6 md:space-y-8">
+
+      <!-- Category selector -->
+      <div class="flex flex-wrap justify-center gap-2 sm:gap-3">
+        {categories.map((cat) => (
+          <button
+            x-on:click={`changeCategory('${cat.id}')`}
+            class="px-4 sm:px-6 py-2 sm:py-3 rounded-lg text-sm sm:text-base font-medium transition-all"
+            :class={`category === '${cat.id}' ? 'bg-cyan-500 text-white' : 'bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-700'`}
+          >
+            <span class="mr-1 sm:mr-2">{cat.icon}</span>
+            {cat.name}
+          </button>
+        ))}
+      </div>
+
+      <!-- VS picker + result -->
+      <div class="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-2xl p-4 sm:p-6 md:p-8">
+        <!-- Product selectors row -->
+        <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-4 md:gap-6 items-center mb-6 md:mb-8">
+          <!-- Product A -->
+          <div class="text-center">
+            <label class="block text-xs uppercase tracking-wider text-gray-500 mb-2">Producto A</label>
+            <select x-model="productA"
+              class="w-full px-3 py-3 bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg text-gray-900 dark:text-white font-medium focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500">
+              <template x-for="item in categoryItems" :key="item.id">
+                <option :value="item.id" x-text="item.name"></option>
+              </template>
+            </select>
+          </div>
+
+          <!-- VS divider -->
+          <div class="flex items-center justify-center">
+            <div class="px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-2xl font-black rounded-full shadow-lg uppercase tracking-wider">
+              VS
+            </div>
+          </div>
+
+          <!-- Product B -->
+          <div class="text-center">
+            <label class="block text-xs uppercase tracking-wider text-gray-500 mb-2">Producto B</label>
+            <select x-model="productB"
+              class="w-full px-3 py-3 bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg text-gray-900 dark:text-white font-medium focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500">
+              <template x-for="item in categoryItems" :key="item.id">
+                <option :value="item.id" x-text="item.name"></option>
+              </template>
+            </select>
+          </div>
+        </div>
+
+        <!-- Spec comparison rows -->
+        <div class="space-y-2 sm:space-y-3" x-show="itemA && itemB && productA !== productB">
+          <template x-for="spec in specList" :key="spec.key">
+            <div class="grid grid-cols-[1fr_auto_1fr] gap-2 sm:gap-4 items-center py-3 px-2 sm:px-4 rounded-lg bg-gray-50 dark:bg-gray-800/30">
+              <!-- Value A -->
+              <div class="text-right" :class="compareSpec(spec, itemA.specs[spec.key], itemB.specs[spec.key]) < 0 ? 'font-bold text-cyan-600 dark:text-cyan-400' : 'text-gray-700 dark:text-gray-300'">
+                <span x-text="formatValue(spec, itemA.specs[spec.key])" class="text-sm sm:text-base"></span>
+                <span x-show="compareSpec(spec, itemA.specs[spec.key], itemB.specs[spec.key]) < 0" class="ml-1">🏆</span>
+              </div>
+              <!-- Spec label -->
+              <div class="text-center text-xs uppercase tracking-wider text-gray-500 px-2">
+                <span x-text="spec.label"></span>
+              </div>
+              <!-- Value B -->
+              <div class="text-left" :class="compareSpec(spec, itemA.specs[spec.key], itemB.specs[spec.key]) > 0 ? 'font-bold text-cyan-600 dark:text-cyan-400' : 'text-gray-700 dark:text-gray-300'">
+                <span x-show="compareSpec(spec, itemA.specs[spec.key], itemB.specs[spec.key]) > 0" class="mr-1">🏆</span>
+                <span x-text="formatValue(spec, itemB.specs[spec.key])" class="text-sm sm:text-base"></span>
+              </div>
+            </div>
+          </template>
+        </div>
+
+        <div x-show="productA === productB" class="text-center py-6 text-sm text-gray-500 dark:text-gray-400">
+          Selecciona dos productos diferentes para comparar.
+        </div>
+
+        <!-- CTA buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6 md:mt-8" x-show="productA !== productB">
+          <a :href="itemA && itemA.url" target="_blank" rel="noopener" class="px-4 py-3 bg-cyan-500 hover:bg-cyan-600 text-white text-sm font-medium rounded-lg text-center transition-colors">
+            <span x-text="'Ver ' + (itemA && itemA.name) + ' en Amazon →'"></span>
+          </a>
+          <a :href="itemB && itemB.url" target="_blank" rel="noopener" class="px-4 py-3 bg-cyan-500 hover:bg-cyan-600 text-white text-sm font-medium rounded-lg text-center transition-colors">
+            <span x-text="'Ver ' + (itemB && itemB.name) + ' en Amazon →'"></span>
+          </a>
+        </div>
+      </div>
+
+      <p class="text-xs text-gray-500 text-center">🏆 = ganador en esa especificación</p>
+    </div>
+  </div>
+</Layout>

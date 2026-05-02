@@ -1,0 +1,235 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { products } from '../utils/products';
+
+const budgetRanges = [
+  { min: 0, max: 100, label: 'Menos de 100€' },
+  { min: 100, max: 300, label: '100€ - 300€' },
+  { min: 300, max: 600, label: '300€ - 600€' },
+  { min: 600, max: 10000, label: 'Más de 600€' }
+];
+
+const levels = [
+  { value: 'principiante', label: 'Principiante', description: 'Recién comenzado, buscando calidad-precio' },
+  { value: 'intermedio', label: 'Intermedio', description: 'Ya tienes experiencia y quieres mejorar' },
+  { value: 'pro', label: 'Profesional', description: 'Competicion seria, buscas lo mejor' }
+];
+
+const types = [
+  { value: 'carreras', label: 'Carreras', icon: '🏎️' },
+  { value: 'rally', label: 'Rally', icon: '🏜️' },
+  { value: 'faa', label: 'Flight/Aero', icon: '✈️' },
+  { value: 'mixto', label: 'Mixto', icon: '🎮' }
+];
+---
+
+<Layout title="Recomendador" description="Recomendador de equipamiento de simracing personalizado. Responde 3 preguntas sobre tu nivel, presupuesto y tipo de carreras y te sugerimos los mejores productos.">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+    <div class="text-center mb-8 md:mb-12">
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+        <span class="bg-gradient-to-r from-cyan-500 to-blue-600 dark:from-cyan-400 dark:to-blue-500 bg-clip-text text-transparent">Recomendador</span>
+      </h1>
+      <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+        Responde unas preguntas y te recomendaremos los mejores productos para tu setup según tu nivel, presupuesto y tipo de simracing.
+      </p>
+    </div>
+
+    <div x-data="recommender()" class="space-y-8">
+      <div x-show="step === 1" class="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-6">
+        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-6">¿Cuál es tu nivel?</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {levels.map((level) => (
+            <button 
+              @click={`selectLevel('${level.value}')`}
+              class="p-4 bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl text-left hover:border-cyan-500 hover:bg-cyan-500/10 transition-all"
+              :class={`level === '${level.value}' ? 'border-cyan-500 bg-cyan-500/10' : ''`}
+            >
+              <div class="font-semibold text-gray-900 dark:text-white mb-1">{level.label}</div>
+              <div class="text-sm text-gray-600 dark:text-gray-400">{level.description}</div>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div x-show="step === 2" class="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-6">
+        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-6">¿Cuál es tu presupuesto?</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {budgetRanges.map((range) => (
+            <button 
+              @click={`selectBudget(${range.min}, ${range.max})`}
+              class="p-4 bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl text-center hover:border-cyan-500 hover:bg-cyan-500/10 transition-all"
+              :class={`(budgetMin === ${range.min} && budgetMax === ${range.max}) ? 'border-cyan-500 bg-cyan-500/10' : ''`}
+            >
+              <div class="font-semibold text-gray-900 dark:text-white">{range.label}</div>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div x-show="step === 3" class="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-6">
+        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-6">¿Qué tipo de simracing practicas?</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {types.map((t) => (
+            <button 
+              @click={`selectType('${t.value}')`}
+              class="p-4 bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl text-center hover:border-cyan-500 hover:bg-cyan-500/10 transition-all"
+              :class={`racingType === '${t.value}' ? 'border-cyan-500 bg-cyan-500/10' : ''`}
+            >
+              <div class="text-3xl mb-2">{t.icon}</div>
+              <div class="font-semibold text-gray-900 dark:text-white">{t.label}</div>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div x-show="step >= 4" class="space-y-6">
+        <div class="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-6">
+          <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Resultados</h3>
+          <p class="text-gray-600 dark:text-gray-400 text-sm mb-6">
+            Configuración: <span class="text-cyan-600 dark:text-cyan-400" x-text="levelLabel"></span> • 
+            Presupuesto: <span class="text-cyan-600 dark:text-cyan-400" x-text="budgetLabel"></span> • 
+            Tipo: <span class="text-cyan-600 dark:text-cyan-400" x-text="typeLabel"></span>
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <template x-for="product in recommendations" :key="product.id">
+              <div class="bg-white dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden hover:border-cyan-500/30 transition-all">
+                <div class="aspect-square bg-white flex items-center justify-center p-8 border-b border-gray-200 dark:border-gray-700">
+                  <img :src="product.image" :alt="product.name" class="max-h-full max-w-full object-contain" loading="lazy" @error="$event.target.src='https://placehold.co/400x400/ffffff/9ca3af?text=' + encodeURIComponent(product.name)" />
+                </div>
+                <div class="p-5">
+                  <div class="flex items-start justify-between mb-2 min-h-6">
+                    <h4 class="font-semibold text-gray-900 dark:text-white line-clamp-1" x-text="product.name"></h4>
+                    <span class="px-2 py-1 text-xs bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 rounded shrink-0 ml-2" x-text="product.category"></span>
+                  </div>
+                  <p class="text-sm text-gray-600 dark:text-gray-400 mb-3 line-clamp-2 min-h-10" x-text="product.description"></p>
+                  <a :href="product.amazonUrl" target="_blank" rel="noopener" class="block w-full text-center px-4 py-2 bg-cyan-500 hover:bg-cyan-600 text-white text-sm font-medium rounded-lg transition-colors">
+                    Ver precio en Amazon →
+                  </a>
+                </div>
+              </div>
+            </template>
+          </div>
+
+          <div x-show="recommendations.length === 0" class="text-center py-8 text-gray-500 dark:text-gray-400">
+            No encontramos productos con esos criterios. Prueba a ajustar tu presupuesto o nivel.
+          </div>
+        </div>
+
+        <div class="text-center">
+          <button @click="reset()" class="px-6 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-cyan-500 hover:text-cyan-600 dark:hover:text-cyan-400 rounded-lg transition-colors">
+            Nueva búsqueda
+          </button>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center pt-4">
+        <button 
+          x-show="step > 1" 
+          @click="step--"
+          class="px-6 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-cyan-500 hover:text-cyan-600 dark:hover:text-cyan-400 rounded-lg transition-colors"
+        >
+          ← Anterior
+        </button>
+        <div class="flex-1"></div>
+        <button 
+          x-show="step < 3" 
+          @click="nextStep()"
+          :disabled="!canProceed()"
+          class="px-6 py-3 bg-cyan-500 hover:bg-cyan-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold rounded-lg transition-colors"
+        >
+          Siguiente →
+        </button>
+      </div>
+
+      <div class="flex justify-center space-x-2">
+        <template x-for="i in 3">
+          <div 
+            class="w-3 h-3 rounded-full transition-colors"
+            :class="step >= i ? 'bg-cyan-500' : 'bg-gray-300 dark:bg-gray-700'"
+          ></div>
+        </template>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script define:vars={{ productsData: products }}>
+  const products = productsData;
+
+  document.addEventListener('alpine:init', () => {
+    Alpine.data('recommender', () => ({
+      step: 1,
+      level: '',
+      budgetMin: 0,
+      budgetMax: 10000,
+      racingType: '',
+      recommendations: [],
+
+      get levelLabel() {
+        const labels = { principiante: 'Principiante', intermedio: 'Intermedio', pro: 'Profesional' };
+        return labels[this.level] || '';
+      },
+
+      get budgetLabel() {
+        if (this.budgetMax <= 100) return 'Menos de 100€';
+        if (this.budgetMax <= 300) return '100€ - 300€';
+        if (this.budgetMax <= 600) return '300€ - 600€';
+        return 'Más de 600€';
+      },
+
+      get typeLabel() {
+        const labels = { carreras: 'Carreras', rally: 'Rally', faa: 'Flight/Aero', mixto: 'Mixto' };
+        return labels[this.racingType] || '';
+      },
+
+      selectLevel(val) {
+        this.level = val;
+        setTimeout(() => this.nextStep(), 300);
+      },
+
+      selectBudget(min, max) {
+        this.budgetMin = min;
+        this.budgetMax = max;
+        setTimeout(() => this.nextStep(), 300);
+      },
+
+      selectType(val) {
+        this.racingType = val;
+        setTimeout(() => this.nextStep(), 300);
+      },
+
+      canProceed() {
+        if (this.step === 1) return !!this.level;
+        if (this.step === 2) return true;
+        if (this.step === 3) return !!this.racingType;
+        return false;
+      },
+
+      nextStep() {
+        if (this.canProceed()) {
+          this.step++;
+          if (this.step === 4) this.calculate();
+        }
+      },
+
+      calculate() {
+        this.recommendations = products.filter(p => {
+          const levelMatch = p.level === this.level;
+          const budgetMatch = p.price >= this.budgetMin && p.price <= this.budgetMax;
+          const typeMatch = p.type === this.racingType || p.type === 'mixto';
+          return levelMatch && budgetMatch && typeMatch;
+        }).slice(0, 6);
+      },
+
+      reset() {
+        this.step = 1;
+        this.level = '';
+        this.budgetMin = 0;
+        this.budgetMax = 10000;
+        this.racingType = '';
+        this.recommendations = [];
+      }
+    }));
+  });
+</script>

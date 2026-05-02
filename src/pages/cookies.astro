@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Política de cookies" description="Información sobre el uso de cookies en ApexRig.">
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+    <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-6">Política de cookies</h1>
+    <p class="text-sm text-gray-500 mb-8">Última actualización: {new Date().toLocaleDateString('es-ES')}</p>
+
+    <div class="space-y-4 text-gray-700 dark:text-gray-300">
+      <h2 class="text-xl font-semibold text-gray-900 dark:text-white mt-6 mb-3">¿Qué son las cookies?</h2>
+      <p>Las cookies son pequeños archivos que un sitio web guarda en tu navegador. Pueden ser técnicas (necesarias para que el sitio funcione) o de seguimiento (analizan tu comportamiento).</p>
+
+      <h2 class="text-xl font-semibold text-gray-900 dark:text-white mt-8 mb-3">Cookies que usamos</h2>
+      <p>ApexRig usa <strong>almacenamiento local del navegador</strong> (LocalStorage) para guardar tus preferencias. Esto no son cookies en sentido estricto, pero cumplen una función similar:</p>
+      <ul class="list-disc pl-6 space-y-1">
+        <li><strong>Preferencias de tema:</strong> almacenamos si has activado el modo oscuro o claro.</li>
+      </ul>
+      <p>Estos datos solo se guardan en tu dispositivo y no se envían a nuestros servidores.</p>
+
+      <h2 class="text-xl font-semibold text-gray-900 dark:text-white mt-8 mb-3">Cookies de terceros</h2>
+      <p>Cuando haces clic en un enlace a Amazon, Amazon puede establecer sus propias cookies. Para más información, consulta la <a href="https://www.amazon.es/gp/help/customer/display.html?nodeId=201909150" target="_blank" rel="noopener" class="text-cyan-600 dark:text-cyan-400 hover:underline">política de cookies de Amazon</a>.</p>
+
+      <h2 class="text-xl font-semibold text-gray-900 dark:text-white mt-8 mb-3">Cómo deshabilitar las cookies</h2>
+      <p>Puedes configurar tu navegador para bloquear o eliminar cookies. Esto no afectará al funcionamiento básico de ApexRig, ya que somos un sitio mayoritariamente estático.</p>
+      <p>Instrucciones según navegador:</p>
+      <ul class="list-disc pl-6 space-y-1">
+        <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener" class="text-cyan-600 dark:text-cyan-400 hover:underline">Google Chrome</a></li>
+        <li><a href="https://support.mozilla.org/es/kb/proteccion-antirrastreo-mejorada-firefox-escritorio" target="_blank" rel="noopener" class="text-cyan-600 dark:text-cyan-400 hover:underline">Mozilla Firefox</a></li>
+        <li><a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener" class="text-cyan-600 dark:text-cyan-400 hover:underline">Safari</a></li>
+        <li><a href="https://support.microsoft.com/es-es/microsoft-edge" target="_blank" rel="noopener" class="text-cyan-600 dark:text-cyan-400 hover:underline">Microsoft Edge</a></li>
+      </ul>
+    </div>
+  </article>
+</Layout>

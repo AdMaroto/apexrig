@@ -1,0 +1,9 @@
+{
+  "name": "amazon-image-scraper",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "docker": "^1.0.0",
+    "playwright": "1.49.1"
+  }
+}

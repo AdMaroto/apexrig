@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.amazon.es)",
+      "Bash(mkdir -p /c/Temp)",
+      "Bash(curl -L -o \"/c/Temp/DockerDesktopInstaller.exe\" \"https://desktop.docker.com/win/main/amd64/Docker%20Desktop%20Installer.exe\")",
+      "Read(//c/Temp/**)",
+      "Bash(docker compose *)",
+      "Bash(docker version *)",
+      "Bash(powershell -Command \"\\(Get-Content src/pages/comparador.astro -Raw\\) -replace 'class=\\\\\"text-left py-4 px-6 text-gray-500 dark:text-gray-400 font-medium\\\\\"', 'class=\\\\\"text-left py-3 px-3 sm:py-4 sm:px-6 text-xs sm:text-sm text-gray-500 dark:text-gray-400 font-medium whitespace-nowrap\\\\\"' | Set-Content src/pages/comparador.astro\")",
+      "Bash(npm run *)",
+      "Bash(git init *)",
+      "Bash(git branch *)",
+      "Bash(git config *)",
+      "Bash(git add *)"
+    ]
+  }
+}

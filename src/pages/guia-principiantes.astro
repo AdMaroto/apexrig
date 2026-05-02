@@ -1,0 +1,216 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { products } from '../utils/products';
+
+const guideSections = [
+  {
+    id: 'empezar',
+    title: '¿Qué comprar primero?',
+    icon: '🛒',
+    content: 'La pregunta más frecuente. El orden recomendado:',
+    steps: [
+      '1. Volante + Pedales (el core del setup)',
+      '2. Cockpit/Soporte (para estabilidad)',
+      '3. Silla (para sesiones largas)',
+      '4. Monitor/Accesorios (mejoras)',
+    ]
+  },
+  {
+    id: 'presupuesto',
+    title: 'Presupuesto por nivel',
+    icon: '💰',
+    content: 'Según tu inversión inicial:',
+    levels: [
+      { name: 'Básico', range: '300-500€', items: 'Volante básicos (Logitech G923, Thrustmaster T128)', suggestion: products.filter(p => p.id === 'logitech-g923' || p.id === 'thrustmaster-t248').slice(0, 1) },
+      { name: 'Intermedio', range: '500-1000€', items: 'Volante mid-range + Pedales load cell + Cockpit', suggestion: products.filter(p => p.id === 'thrustmaster-t300-rs' || p.id === 'fanatec-csl-dd').slice(0, 1) },
+      { name: 'Avanzado', range: '1000-2000€', items: 'Direct Drive + Pedales premium + Cockpit aluminio', suggestion: products.filter(p => p.level === 'pro').slice(0, 1) },
+    ]
+  },
+  {
+    id: 'errores',
+    title: 'Errores a evitar',
+    icon: '⚠️',
+    errors: [
+      { title: 'Comprar demasiado caro de entrada', desc: 'Empieza con equipo básico y mejora progresivamente.' },
+      { title: 'Ignorar el espacio', desc: 'Mide tu habitación antes de comprar un cockpit.' },
+      { title: 'Olvidar los accesorios', desc: 'Los cables, adaptadores y accesorios suman.' },
+      { title: 'No probar antes', desc: 'Si puedes, prueba en una simracing lounge o amigo.' },
+    ]
+  }
+];
+---
+
+<Layout title="Guía para Principiantes" description="Guía completa para empezar en simracing: qué comprar primero, presupuesto por nivel, errores a evitar y recomendaciones de equipamiento real.">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+    <div class="text-center mb-8 md:mb-12">
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+        <span class="bg-gradient-to-r from-cyan-500 to-blue-600 dark:from-cyan-400 dark:to-blue-500 bg-clip-text text-transparent">Guía para Principiantes</span>
+      </h1>
+      <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+        Todo lo que necesitas saber para empezar en el mundo del simracing. Desde qué comprar primero hasta cómo evitar errores comunes.
+      </p>
+    </div>
+
+    <div class="space-y-6 md:space-y-8">
+      <div class="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-4 sm:p-6">
+        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4">🎮 ¿Qué es el simracing?</h2>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          El simracing (simulación de carreras) es la práctica de correr en videojuegos de carreras utilizando equipamiento especializado que replica la experiencia de conducir un coche real. Desde volantes con force feedback hasta cockpits completos, el objetivo es la inmersión total y mejorar tus habilidades de conducción.
+        </p>
+      </div>
+
+      <div class="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-4 sm:p-6">
+        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6">🛒 ¿Qué comprar primero?</h2>
+        <p class="text-gray-700 dark:text-gray-300 mb-6">La pregunta más frecuente tiene una respuesta clara:</p>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl p-4 text-center">
+            <div class="text-3xl mb-2">1️⃣</div>
+            <h3 class="font-semibold text-gray-900 dark:text-white mb-1 text-sm sm:text-base">Volante + Pedales</h3>
+            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">El core del setup</p>
+          </div>
+          <div class="bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl p-4 text-center">
+            <div class="text-3xl mb-2">2️⃣</div>
+            <h3 class="font-semibold text-gray-900 dark:text-white mb-1 text-sm sm:text-base">Cockpit/Soporte</h3>
+            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Estabilidad y ergonomía</p>
+          </div>
+          <div class="bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl p-4 text-center">
+            <div class="text-3xl mb-2">3️⃣</div>
+            <h3 class="font-semibold text-gray-900 dark:text-white mb-1 text-sm sm:text-base">Silla</h3>
+            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Comodidad larga duración</p>
+          </div>
+          <div class="bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-xl p-4 text-center">
+            <div class="text-3xl mb-2">4️⃣</div>
+            <h3 class="font-semibold text-gray-900 dark:text-white mb-1 text-sm sm:text-base">Extras</h3>
+            <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Monitor, accesorios</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-4 sm:p-6">
+        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6">💰 Presupuesto por nivel</h2>
+
+        <div class="space-y-6">
+          <div class="border-l-4 border-cyan-500 pl-4 sm:pl-6">
+            <div class="flex items-center justify-between mb-2 flex-wrap gap-2">
+              <h3 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white">Nivel Básico</h3>
+              <span class="px-3 py-1 bg-cyan-100 dark:bg-cyan-500/20 text-cyan-700 dark:text-cyan-400 rounded-full text-xs sm:text-sm">300-500€</span>
+            </div>
+            <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 mb-4">Ideal para empezar sin gastar mucho. Equipamiento sólido para aprender los fundamentos.</p>
+            <div class="bg-gray-100 dark:bg-gray-800/30 rounded-lg p-4">
+              <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-500 mb-2">Recomendación:</p>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+                <div class="flex-1">
+                  <p class="text-gray-900 dark:text-white font-medium">Logitech G923</p>
+                  <p class="text-sm text-gray-600 dark:text-gray-400">El clásico entry-level con force feedback</p>
+                </div>
+                <a href="https://www.amazon.es/dp/B07W7KFFFF?tag=domotica038-21" target="_blank" rel="noopener" class="px-4 py-2 bg-cyan-500 hover:bg-cyan-600 text-white text-sm font-medium rounded-lg text-center whitespace-nowrap">
+                  Ver
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-l-4 border-blue-500 pl-4 sm:pl-6">
+            <div class="flex items-center justify-between mb-2 flex-wrap gap-2">
+              <h3 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white">Nivel Intermedio</h3>
+              <span class="px-3 py-1 bg-blue-100 dark:bg-blue-500/20 text-blue-700 dark:text-blue-400 rounded-full text-xs sm:text-sm">800-1000€</span>
+            </div>
+            <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 mb-4">Equipo de calidad que durará años. Ideal para pilotos que ya saben lo que quieren.</p>
+            <div class="bg-gray-100 dark:bg-gray-800/30 rounded-lg p-4 space-y-3">
+              <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-500">Recomendación:</p>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+                <div class="flex-1">
+                  <p class="text-gray-900 dark:text-white font-medium">Thrustmaster T300 RS GT</p>
+                  <p class="text-sm text-gray-600 dark:text-gray-400">Volante mid-range con force feedback potente</p>
+                </div>
+                <a href="https://www.amazon.es/dp/B01HRYFODO?tag=domotica038-21" target="_blank" rel="noopener" class="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium rounded-lg text-center whitespace-nowrap">
+                  Ver volante
+                </a>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 pt-3 border-t border-gray-200 dark:border-gray-700">
+                <div class="flex-1">
+                  <p class="text-gray-900 dark:text-white font-medium">Thrustmaster Raceline Pedals</p>
+                  <p class="text-sm text-gray-600 dark:text-gray-400">Pedales modulares con buena progresividad</p>
+                </div>
+                <a href="https://www.amazon.es/dp/B0DPXFT28V?tag=domotica038-21" target="_blank" rel="noopener" class="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium rounded-lg text-center whitespace-nowrap">
+                  Ver pedales
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-l-4 border-purple-500 pl-4 sm:pl-6">
+            <div class="flex items-center justify-between mb-2 flex-wrap gap-2">
+              <h3 class="text-lg sm:text-xl font-semibold text-gray-900 dark:text-white">Nivel Avanzado</h3>
+              <span class="px-3 py-1 bg-purple-100 dark:bg-purple-500/20 text-purple-700 dark:text-purple-400 rounded-full text-xs sm:text-sm">800€+</span>
+            </div>
+            <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 mb-4">Setup para competición seria. Direct Drive, load cell premium y cockpits de aluminio.</p>
+            <div class="bg-gray-100 dark:bg-gray-800/30 rounded-lg p-4 space-y-3">
+              <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-500">Recomendación:</p>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+                <div class="flex-1">
+                  <p class="text-gray-900 dark:text-white font-medium">Fanatec CSL DD</p>
+                  <p class="text-sm text-gray-600 dark:text-gray-400">Direct Drive de entrada con torque ajustable</p>
+                </div>
+                <a href="https://www.amazon.es/dp/B0FJFMNP4M?tag=domotica038-21" target="_blank" rel="noopener" class="px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white text-sm font-medium rounded-lg text-center whitespace-nowrap">
+                  Ver volante
+                </a>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 pt-3 border-t border-gray-200 dark:border-gray-700">
+                <div class="flex-1">
+                  <p class="text-gray-900 dark:text-white font-medium">Fanatec ClubSport Pedals V3</p>
+                  <p class="text-sm text-gray-600 dark:text-gray-400">Load cell de 90kg, freno progresivo profesional</p>
+                </div>
+                <a href="https://www.amazon.es/dp/B06XW2HZ89?tag=domotica038-21" target="_blank" rel="noopener" class="px-4 py-2 bg-purple-500 hover:bg-purple-600 text-white text-sm font-medium rounded-lg text-center whitespace-nowrap">
+                  Ver pedales
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-4 sm:p-6">
+        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6">⚠️ Errores a evitar</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-800/30 rounded-lg p-4">
+            <h3 class="font-semibold text-red-700 dark:text-red-400 mb-2">Comprar demasiado caro de entrada</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400">Empieza con equipo básico y mejora progresivamente. No necesitas el mejor equipo para disfrutar.</p>
+          </div>
+          <div class="bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-800/30 rounded-lg p-4">
+            <h3 class="font-semibold text-red-700 dark:text-red-400 mb-2">Ignorar el espacio</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400">Mide tu habitación antes de comprar un cockpit. Los cockpits grandes necesitan sitio.</p>
+          </div>
+          <div class="bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-800/30 rounded-lg p-4">
+            <h3 class="font-semibold text-red-700 dark:text-red-400 mb-2">Olvidar los accesorios</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400">Cables, adaptadores, regletas... Los accesorios suman en el presupuesto final.</p>
+          </div>
+          <div class="bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-800/30 rounded-lg p-4">
+            <h3 class="font-semibold text-red-700 dark:text-red-400 mb-2">No probar antes</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400">Si puedes, prueba en una simracing lounge o en casa de un amigo. Lo que funciona para otros puede no funcionar para ti.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-4 sm:p-6">
+        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4">📚 Siguientes pasos</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+          <a href="/calculadora-fov" class="p-4 bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200 dark:border-cyan-500/30 rounded-lg hover:bg-cyan-100 dark:hover:bg-cyan-500/20 transition-colors text-center">
+            <span class="text-cyan-700 dark:text-cyan-400 font-medium">Calculadora FOV</span>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Ajusta tu campo de visión</p>
+          </a>
+          <a href="/recomendador" class="p-4 bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/30 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-500/20 transition-colors text-center">
+            <span class="text-blue-700 dark:text-blue-400 font-medium">Recomendador</span>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Encuentra tu equipo ideal</p>
+          </a>
+          <a href="/comparador" class="p-4 bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/30 rounded-lg hover:bg-purple-100 dark:hover:bg-purple-500/20 transition-colors text-center">
+            <span class="text-purple-700 dark:text-purple-400 font-medium">Comparador</span>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Compara productos</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>

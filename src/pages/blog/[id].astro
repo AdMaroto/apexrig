@@ -1,0 +1,208 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { articles } from '../../utils/articles';
+
+export function getStaticPaths() {
+  return articles.map(article => ({
+    params: { id: article.id },
+    props: { article }
+  }));
+}
+
+const { article } = Astro.props;
+const SITE = 'https://apexrig.vercel.app';
+
+// Pick 3 related articles
+const related = articles
+  .filter(a => a.id !== article.id && (a.category === article.category || a.lang === article.lang))
+  .slice(0, 3);
+
+// hreflang alternates
+const alternate = articles.find(a => a.id === article.alternateId);
+const hreflangs = [
+  { lang: article.lang, href: `${SITE}/blog/${article.id}` },
+  ...(alternate ? [{ lang: alternate.lang, href: `${SITE}/blog/${alternate.id}` }] : [])
+];
+
+// JSON-LD structured data (Article schema)
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  'headline': article.title,
+  'description': article.excerpt,
+  'image': article.image,
+  'datePublished': article.publishedAt,
+  'dateModified': article.publishedAt,
+  'author': {
+    '@type': 'Organization',
+    'name': article.author,
+    'url': SITE
+  },
+  'publisher': {
+    '@type': 'Organization',
+    'name': 'ApexRig',
+    'url': SITE,
+    'logo': {
+      '@type': 'ImageObject',
+      'url': `${SITE}/favicon.svg`
+    }
+  },
+  'mainEntityOfPage': {
+    '@type': 'WebPage',
+    '@id': `${SITE}/blog/${article.id}`
+  },
+  'inLanguage': article.lang === 'es' ? 'es-ES' : 'en-US'
+};
+
+const formattedDate = article.publishedAt
+  ? new Date(article.publishedAt).toLocaleDateString(article.lang === 'es' ? 'es-ES' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+  : '';
+---
+
+<Layout
+  title={article.title}
+  description={article.excerpt}
+  image={article.image}
+  type="article"
+  hreflangs={hreflangs}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <article>
+    <!-- Hero -->
+    <div class="relative h-[40vh] md:h-[55vh] overflow-hidden">
+      <img src={article.image} alt={article.title} class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-t from-gray-100 via-gray-100/40 to-transparent dark:from-gray-950 dark:via-gray-950/50"></div>
+    </div>
+
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 -mt-24 md:-mt-32 relative pb-16">
+      <div class="bg-white dark:bg-gray-900/80 backdrop-blur-md border border-gray-200 dark:border-gray-800 rounded-2xl p-6 sm:p-10 shadow-2xl">
+        <a href="/blog" class="inline-flex items-center text-sm text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-300 mb-6 transition-colors">
+          <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+          </svg>
+          Volver al blog
+        </a>
+
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="px-3 py-1 text-xs bg-cyan-100 dark:bg-cyan-500/20 text-cyan-700 dark:text-cyan-400 rounded-full font-medium">{article.category}</span>
+          <span class="px-3 py-1 text-xs bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full font-medium">
+            {article.lang === 'es' ? '🇪🇸 Español' : '🇬🇧 English'}
+          </span>
+          <span class="text-xs text-gray-500">· {article.readTime} de lectura</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 leading-tight">
+          {article.title}
+        </h1>
+
+        <!-- Author + date (E-E-A-T) -->
+        <div class="flex items-center gap-3 mb-6 pb-6 border-b border-gray-200 dark:border-gray-800">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-white font-bold text-sm">
+            AR
+          </div>
+          <div>
+            <p class="text-sm font-medium text-gray-900 dark:text-white">{article.author}</p>
+            <time datetime={article.publishedAt} class="text-xs text-gray-500">Publicado el {formattedDate}</time>
+          </div>
+        </div>
+
+        <p class="text-lg text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
+          {article.excerpt}
+        </p>
+
+        <div class="article-body" set:html={article.content}></div>
+
+        {alternate && (
+          <div class="mt-10 p-4 bg-cyan-50 dark:bg-cyan-900/20 border border-cyan-200 dark:border-cyan-800/40 rounded-lg text-sm">
+            {article.lang === 'es' ? (
+              <span>📄 <a href={`/blog/${alternate.id}`} class="text-cyan-700 dark:text-cyan-300 font-medium hover:underline">Read this article in English →</a></span>
+            ) : (
+              <span>📄 <a href={`/blog/${alternate.id}`} class="text-cyan-700 dark:text-cyan-300 font-medium hover:underline">Lee este artículo en español →</a></span>
+            )}
+          </div>
+        )}
+
+        <div class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
+          <a href="/blog" class="inline-flex items-center px-5 py-2.5 bg-cyan-500 hover:bg-cyan-600 text-white text-sm font-medium rounded-lg transition-colors">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+            Volver al blog
+          </a>
+        </div>
+      </div>
+
+      {related.length > 0 && (
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Artículos relacionados</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {related.map(r => (
+              <a href={`/blog/${r.id}`} class="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden hover:border-cyan-500/30 transition-all group">
+                <div class="h-32 overflow-hidden">
+                  <img src={r.image} alt={r.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div class="p-4">
+                  <span class="text-xs text-cyan-600 dark:text-cyan-400">{r.category}</span>
+                  <h3 class="text-sm font-semibold text-gray-900 dark:text-white line-clamp-2 mt-1 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">{r.title}</h3>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </article>
+</Layout>
+
+<style is:global>
+  .article-body h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-gray-900);
+    line-height: 1.3;
+  }
+  .dark .article-body h2 {
+    color: var(--color-gray-50);
+  }
+  .article-body h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-gray-900);
+  }
+  .dark .article-body h3 {
+    color: var(--color-gray-100);
+  }
+  .article-body p {
+    font-size: 1rem;
+    line-height: 1.75;
+    margin-bottom: 1rem;
+    color: var(--color-gray-700);
+  }
+  .dark .article-body p {
+    color: var(--color-gray-300);
+  }
+  .article-body strong {
+    color: var(--color-gray-900);
+    font-weight: 600;
+  }
+  .dark .article-body strong {
+    color: var(--color-gray-100);
+  }
+  .article-body ul, .article-body ol {
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+    line-height: 1.75;
+    color: var(--color-gray-700);
+  }
+  .dark .article-body ul, .dark .article-body ol {
+    color: var(--color-gray-300);
+  }
+  .article-body ul { list-style: disc; }
+  .article-body ol { list-style: decimal; }
+  .article-body li { margin-bottom: 0.4rem; }
+</style>

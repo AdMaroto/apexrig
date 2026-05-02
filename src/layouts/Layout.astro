@@ -1,0 +1,190 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  canonical?: string;
+  hreflangs?: Array<{ lang: string; href: string }>;
+}
+
+const {
+  title,
+  description = "Guía completa de simracing en español. Calculadora FOV, recomendador de equipamiento, comparador de productos y guías para principiantes.",
+  image = '/favicon.svg',
+  type = 'website',
+  canonical,
+  hreflangs = []
+} = Astro.props;
+
+const siteUrl = 'https://apexrig.vercel.app';
+const fullCanonical = canonical || siteUrl + Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={fullCanonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:title" content={`${title} | ApexRig`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={fullCanonical} />
+    <meta property="og:image" content={image.startsWith('http') ? image : siteUrl + image} />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="ApexRig" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${title} | ApexRig`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image.startsWith('http') ? image : siteUrl + image} />
+
+    <!-- hreflang -->
+    {hreflangs.map(h => <link rel="alternate" hreflang={h.lang} href={h.href} />)}
+    {hreflangs.length > 0 && <link rel="alternate" hreflang="x-default" href={hreflangs[0].href} />}
+
+    <title>{title} | ApexRig</title>
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RTH8LN4EZK"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-RTH8LN4EZK');
+    </script>
+
+    <script is:inline>
+      document.documentElement.classList.add('dark');
+      document.documentElement.dataset.theme = 'sport';
+      localStorage.removeItem('theme');
+      localStorage.removeItem('palette');
+      localStorage.removeItem('style');
+    </script>
+  </head>
+  <body class="bg-gray-100 dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen flex flex-col transition-colors">
+    <header class="bg-gray-100/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 sticky top-0 z-50" x-data="{ menuOpen: false }">
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navegación principal">
+        <div class="flex items-center justify-between h-16">
+          <a href="/" class="flex items-center space-x-2">
+            <svg class="w-8 h-8 text-cyan-500 dark:text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span class="text-xl font-bold bg-gradient-to-r from-cyan-500 to-blue-600 dark:from-cyan-400 dark:to-blue-500 bg-clip-text text-transparent">ApexRig</span>
+          </a>
+          <div class="hidden md:flex items-center space-x-1">
+            <a href="/calculadora-fov" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-gray-200 dark:hover:bg-gray-800/50 transition-colors">FOV</a>
+            <a href="/guia-principiantes" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-gray-200 dark:hover:bg-gray-800/50 transition-colors">Guía</a>
+            <a href="/recomendador" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-gray-200 dark:hover:bg-gray-800/50 transition-colors">Recomendador</a>
+            <a href="/comparador" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-gray-200 dark:hover:bg-gray-800/50 transition-colors">Comparador</a>
+            <a href="/blog" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-gray-200 dark:hover:bg-gray-800/50 transition-colors">Blog</a>
+          </div>
+          <div class="flex items-center md:hidden">
+            <button @click="menuOpen = !menuOpen" class="p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors" :aria-expanded="menuOpen" aria-label="Abrir menú">
+              <svg class="w-6 h-6 transition-transform duration-300" :class="menuOpen ? 'rotate-90' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path x-show="!menuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                <path x-show="menuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile menu with smooth animation -->
+        <div class="md:hidden grid transition-[grid-template-rows] duration-300 ease-out"
+             :class="menuOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'">
+          <div class="overflow-hidden">
+            <div class="pb-4 flex flex-col space-y-1"
+                 x-show="menuOpen"
+                 x-transition:enter="transition ease-out duration-300 delay-75"
+                 x-transition:enter-start="opacity-0 -translate-y-2"
+                 x-transition:enter-end="opacity-100 translate-y-0"
+                 x-transition:leave="transition ease-in duration-200"
+                 x-transition:leave-start="opacity-100 translate-y-0"
+                 x-transition:leave-end="opacity-0 -translate-y-2">
+              <a href="/calculadora-fov" class="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-gray-200 dark:hover:bg-gray-800/50 transition-colors flex items-center gap-3">
+                <svg class="w-4 h-4 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                Calculadora FOV
+              </a>
+              <a href="/guia-principiantes" class="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-gray-200 dark:hover:bg-gray-800/50 transition-colors flex items-center gap-3">
+                <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                Guía Principiantes
+              </a>
+              <a href="/recomendador" class="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-gray-200 dark:hover:bg-gray-800/50 transition-colors flex items-center gap-3">
+                <svg class="w-4 h-4 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                Recomendador
+              </a>
+              <a href="/comparador" class="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-gray-200 dark:hover:bg-gray-800/50 transition-colors flex items-center gap-3">
+                <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                Comparador
+              </a>
+              <a href="/blog" class="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-gray-200 dark:hover:bg-gray-800/50 transition-colors flex items-center gap-3">
+                <svg class="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                Blog
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Affiliate disclosure banner — required by FTC + Google -->
+    <div class="bg-cyan-50 dark:bg-cyan-900/20 border-b border-cyan-200 dark:border-cyan-800/40 text-xs text-center py-2 px-4 text-cyan-800 dark:text-cyan-300">
+      <span class="opacity-90">📢 Como afiliados de Amazon, recibimos comisión por las compras realizadas a través de nuestros enlaces, sin coste extra para ti. <a href="/divulgacion" class="underline font-medium hover:text-cyan-600 dark:hover:text-cyan-200">Más info</a></span>
+    </div>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="bg-gray-200 dark:bg-gray-900 border-t border-gray-300 dark:border-gray-800 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">ApexRig</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400">Tu guía completa para mejorar tu experiencia de simracing con recomendaciones de equipamiento y herramientas útiles.</p>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold text-gray-900 dark:text-white mb-4">Herramientas</h4>
+            <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+              <li><a href="/calculadora-fov" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Calculadora FOV</a></li>
+              <li><a href="/recomendador" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Recomendador</a></li>
+              <li><a href="/comparador" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Comparador</a></li>
+              <li><a href="/blog" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Blog</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold text-gray-900 dark:text-white mb-4">Información</h4>
+            <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+              <li><a href="/sobre-nosotros" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Sobre nosotros</a></li>
+              <li><a href="/contacto" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Contacto</a></li>
+              <li><a href="/divulgacion" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Divulgación de afiliados</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold text-gray-900 dark:text-white mb-4">Legal</h4>
+            <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+              <li><a href="/privacidad" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Política de privacidad</a></li>
+              <li><a href="/terminos" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Términos y condiciones</a></li>
+              <li><a href="/cookies" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Cookies</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-8 pt-8 border-t border-gray-300 dark:border-gray-800 text-center text-sm text-gray-500">
+          © {new Date().getFullYear()} ApexRig. Todos los derechos reservados.
+          <p class="mt-2 text-xs max-w-3xl mx-auto opacity-80">
+            Como afiliados de Amazon, ganamos por compras adscritas. ApexRig participa en el programa Amazon Associates EU, un programa que permite a webs obtener comisiones por publicitar y enlazar a Amazon.es. Los precios mostrados pueden variar.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </body>
+</html>

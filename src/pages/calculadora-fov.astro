@@ -1,0 +1,347 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Calculadora FOV" description="Calcula el FOV (campo de visión) ideal para tu setup de simracing. Soporte para single, triple monitor, ultrawide y diferentes niveles de experiencia. Diagrama visual incluido.">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+    <div class="text-center mb-8 md:mb-12">
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+        <span class="bg-gradient-to-r from-cyan-500 to-blue-600 dark:from-cyan-400 dark:to-blue-500 bg-clip-text text-transparent">Calculadora FOV</span>
+      </h1>
+      <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+        Calcula el campo de visión óptimo para tu setup. FOV correcto = mejor percepción de velocidad, distancia y profundidad.
+      </p>
+    </div>
+
+    <div x-data="fovCalculator()" x-init="calculate()" class="space-y-6 md:space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+
+        <!-- Inputs -->
+        <div class="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-4 sm:p-6 space-y-5 md:space-y-6">
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Parámetros</h3>
+
+          <!-- Presets por nivel -->
+          <div class="p-3 sm:p-4 rounded-lg bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-cyan-900/20 dark:to-blue-900/20 border border-cyan-200 dark:border-cyan-800/40">
+            <label class="block text-xs uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2 font-semibold">⚡ Cargar setup típico</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" @click="loadPreset('principiante')"
+                class="px-2 sm:px-3 py-2 rounded-lg bg-white dark:bg-gray-900/70 border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 hover:border-cyan-500 hover:bg-cyan-500/10 text-xs sm:text-sm font-medium transition-all">
+                Principiante
+              </button>
+              <button type="button" @click="loadPreset('intermedio')"
+                class="px-2 sm:px-3 py-2 rounded-lg bg-white dark:bg-gray-900/70 border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 hover:border-cyan-500 hover:bg-cyan-500/10 text-xs sm:text-sm font-medium transition-all">
+                Intermedio
+              </button>
+              <button type="button" @click="loadPreset('pro')"
+                class="px-2 sm:px-3 py-2 rounded-lg bg-white dark:bg-gray-900/70 border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 hover:border-cyan-500 hover:bg-cyan-500/10 text-xs sm:text-sm font-medium transition-all">
+                Profesional
+              </button>
+            </div>
+            <p class="text-xs text-gray-500 mt-2">Rellena automáticamente todos los parámetros con los valores recomendados</p>
+          </div>
+
+          <!-- Slider: distancia -->
+          <div>
+            <div class="flex justify-between items-baseline mb-2">
+              <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Distancia a la pantalla</label>
+              <span class="text-sm font-semibold text-cyan-600 dark:text-cyan-400" x-text="seatDistance + ' cm'"></span>
+            </div>
+            <input type="range" min="30" max="150" step="1" x-model.number="seatDistance" @input="calculate()"
+              class="w-full h-2 rounded-lg appearance-none cursor-pointer bg-gray-200 dark:bg-gray-800 accent-cyan-500" />
+            <div class="flex justify-between text-xs text-gray-500 mt-1"><span>30 cm</span><span>150 cm</span></div>
+          </div>
+
+          <!-- Slider: ancho monitor -->
+          <div>
+            <div class="flex justify-between items-baseline mb-2">
+              <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Ancho del monitor (zona visible)</label>
+              <span class="text-sm font-semibold text-cyan-600 dark:text-cyan-400" x-text="monitorWidth + ' cm'"></span>
+            </div>
+            <input type="range" min="30" max="200" step="1" x-model.number="monitorWidth" @input="calculate()"
+              class="w-full h-2 rounded-lg appearance-none cursor-pointer bg-gray-200 dark:bg-gray-800 accent-cyan-500" />
+            <div class="flex justify-between text-xs text-gray-500 mt-1"><span>30 cm</span><span>200 cm</span></div>
+          </div>
+
+          <!-- Aspect ratio -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Relación de aspecto</label>
+            <select x-model="aspect" @change="calculate()"
+              class="w-full px-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg text-gray-900 dark:text-white focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500">
+              <option value="16:9">16:9 (estándar)</option>
+              <option value="16:10">16:10</option>
+              <option value="21:9">21:9 (ultrawide)</option>
+              <option value="32:9">32:9 (super ultrawide)</option>
+            </select>
+          </div>
+
+          <!-- Setup -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Setup</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" @click="setup='single'; calculate()"
+                :class="setup==='single' ? 'bg-cyan-500 text-white border-cyan-500' : 'bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-700'"
+                class="px-4 py-2 rounded-lg border text-sm font-medium transition-colors">Monitor único</button>
+              <button type="button" @click="setup='triple'; calculate()"
+                :class="setup==='triple' ? 'bg-cyan-500 text-white border-cyan-500' : 'bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-700'"
+                class="px-4 py-2 rounded-lg border text-sm font-medium transition-colors">Triple monitor</button>
+            </div>
+          </div>
+
+          <!-- Triple monitor extras -->
+          <div x-show="setup==='triple'" x-transition class="space-y-4 p-4 rounded-lg bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700">
+            <div>
+              <div class="flex justify-between items-baseline mb-2">
+                <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Ángulo de monitores laterales</label>
+                <span class="text-sm font-semibold text-cyan-600 dark:text-cyan-400" x-text="sideAngle + '°'"></span>
+              </div>
+              <input type="range" min="20" max="70" step="1" x-model.number="sideAngle" @input="calculate()"
+                class="w-full h-2 rounded-lg appearance-none cursor-pointer bg-gray-200 dark:bg-gray-700 accent-cyan-500" />
+            </div>
+            <div>
+              <div class="flex justify-between items-baseline mb-2">
+                <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Bisel total (mm)</label>
+                <span class="text-sm font-semibold text-cyan-600 dark:text-cyan-400" x-text="bezel + ' mm'"></span>
+              </div>
+              <input type="range" min="0" max="40" step="1" x-model.number="bezel" @input="calculate()"
+                class="w-full h-2 rounded-lg appearance-none cursor-pointer bg-gray-200 dark:bg-gray-700 accent-cyan-500" />
+            </div>
+          </div>
+
+          <!-- Tipo de simracing: 3 botones -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Tipo de simracing</label>
+            <div class="grid grid-cols-3 gap-2">
+              <template x-for="opt in [{v:'carreras',l:'Carreras'},{v:'rally',l:'Rally'},{v:'flight',l:'Flight'}]" :key="opt.v">
+                <button type="button" @click="racingType=opt.v; calculate()"
+                  :class="racingType===opt.v ? 'bg-cyan-500 text-white border-cyan-500' : 'bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-700'"
+                  class="px-2 sm:px-3 py-2 rounded-lg border text-xs sm:text-sm font-medium transition-colors" x-text="opt.l"></button>
+              </template>
+            </div>
+          </div>
+
+          <!-- Experiencia: 3 botones -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Nivel de experiencia</label>
+            <div class="grid grid-cols-3 gap-2">
+              <template x-for="opt in [{v:'principiante',l:'Principiante'},{v:'intermedio',l:'Intermedio'},{v:'pro',l:'Profesional'}]" :key="opt.v">
+                <button type="button" @click="experience=opt.v; calculate()"
+                  :class="experience===opt.v ? 'bg-cyan-500 text-white border-cyan-500' : 'bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-700'"
+                  class="px-2 sm:px-3 py-2 rounded-lg border text-xs sm:text-sm font-medium transition-colors" x-text="opt.l"></button>
+              </template>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Results + diagram -->
+        <div class="space-y-6">
+          <div id="result-card" class="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-6 scroll-mt-20">
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Resultado</h3>
+
+            <div class="text-center mb-6">
+              <div class="text-xs uppercase tracking-wider text-gray-500 mb-1">FOV recomendado</div>
+              <div class="text-6xl font-bold text-cyan-600 dark:text-cyan-400" x-text="recommendedH + '°'"></div>
+              <div class="text-xs text-gray-500 mt-1">horizontal · vertical: <span x-text="recommendedV + '°'"></span></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mb-4">
+              <div class="text-center p-3 bg-gray-100 dark:bg-gray-800/50 rounded-lg">
+                <div class="text-xl font-bold text-gray-900 dark:text-white" x-text="realH + '°'"></div>
+                <div class="text-xs text-gray-500">FOV real (1:1)</div>
+              </div>
+              <div class="text-center p-3 bg-gray-100 dark:bg-gray-800/50 rounded-lg">
+                <div class="text-xl font-bold text-gray-900 dark:text-white" x-text="realV + '°'"></div>
+                <div class="text-xs text-gray-500">Vertical real</div>
+              </div>
+            </div>
+
+            <div x-show="setup==='triple'" class="text-center p-3 bg-cyan-50 dark:bg-cyan-900/20 border border-cyan-200 dark:border-cyan-800/50 rounded-lg mb-4">
+              <div class="text-xl font-bold text-cyan-700 dark:text-cyan-300" x-text="totalWrap + '°'"></div>
+              <div class="text-xs text-gray-600 dark:text-gray-400">Cobertura total triple (informativo)</div>
+            </div>
+
+            <div class="p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800/50 rounded-lg">
+              <h4 class="text-sm font-semibold text-blue-700 dark:text-blue-400 mb-1">Recomendación</h4>
+              <p class="text-sm text-gray-700 dark:text-gray-300" x-text="recommendation"></p>
+            </div>
+
+            <div x-show="warning" x-transition class="mt-3 p-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/50 rounded-lg text-sm text-amber-700 dark:text-amber-400">
+              <span x-text="warning"></span>
+            </div>
+          </div>
+
+          <!-- SVG diagram -->
+          <div class="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-6">
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Vista cenital</h3>
+            <div class="aspect-[4/3] w-full" x-html="svg"></div>
+            <p class="text-xs text-gray-500 mt-2 text-center">Cono cian = FOV real · línea discontinua = FOV recomendado</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notas -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-5 text-sm text-gray-600 dark:text-gray-400">
+          <h4 class="font-semibold text-gray-900 dark:text-white mb-2">FOV real (1:1)</h4>
+          <p>El valor geométricamente exacto: lo que ves en pantalla coincide con el ángulo del mundo virtual. Da la mejor percepción de velocidad y distancias.</p>
+        </div>
+        <div class="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-5 text-sm text-gray-600 dark:text-gray-400">
+          <h4 class="font-semibold text-gray-900 dark:text-white mb-2">FOV recomendado</h4>
+          <p>El real ajustado por tipo de juego y nivel: principiantes suelen querer más visión periférica; los pros usan 1:1 para máxima precisión.</p>
+        </div>
+        <div class="bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-5 text-sm text-gray-600 dark:text-gray-400">
+          <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Triple monitor</h4>
+          <p>Introduce el FOV "real" en juegos con soporte triple nativo (iRacing, ACC, AC). El juego se encarga de los laterales según el ángulo físico.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  document.addEventListener('alpine:init', () => {
+    // @ts-ignore
+    Alpine.data('fovCalculator', () => ({
+      seatDistance: 70,
+      monitorWidth: 60,
+      aspect: '16:9',
+      setup: 'single',
+      sideAngle: 45,
+      bezel: 10,
+      racingType: 'carreras',
+      experience: 'intermedio',
+
+      realH: 0,
+      realV: 0,
+      recommendedH: 0,
+      recommendedV: 0,
+      totalWrap: 0,
+      recommendation: '',
+      warning: '',
+      svg: '',
+
+      get aspectRatio() {
+        const [w, h] = this.aspect.split(':').map(Number);
+        return w / h;
+      },
+
+      loadPreset(level) {
+        const presets = {
+          principiante: {
+            seatDistance: 70, monitorWidth: 60, aspect: '16:9',
+            setup: 'single', sideAngle: 45, bezel: 10,
+            racingType: 'carreras', experience: 'principiante'
+          },
+          intermedio: {
+            seatDistance: 65, monitorWidth: 80, aspect: '21:9',
+            setup: 'single', sideAngle: 45, bezel: 10,
+            racingType: 'carreras', experience: 'intermedio'
+          },
+          pro: {
+            seatDistance: 60, monitorWidth: 60, aspect: '16:9',
+            setup: 'triple', sideAngle: 60, bezel: 5,
+            racingType: 'carreras', experience: 'pro'
+          }
+        };
+        const p = presets[level];
+        if (!p) return;
+        Object.assign(this, p);
+        this.calculate();
+      },
+
+      calculate() {
+        const d = Math.max(1, Number(this.seatDistance));
+        const w = Math.max(1, Number(this.monitorWidth));
+        const ar = this.aspectRatio;
+
+        const hRad = 2 * Math.atan((w / 2) / d);
+        const vRad = 2 * Math.atan(Math.tan(hRad / 2) / ar);
+        this.realH = Math.round(hRad * 180 / Math.PI);
+        this.realV = Math.round(vRad * 180 / Math.PI);
+
+        const expMult = { principiante: 1.18, intermedio: 1.08, pro: 1.0 }[this.experience] ?? 1;
+        const typeOffset = { carreras: 0, rally: 10, flight: -8 }[this.racingType] ?? 0;
+        const recH = this.realH * expMult + typeOffset;
+        this.recommendedH = Math.max(20, Math.min(140, Math.round(recH)));
+        const recHRad = this.recommendedH * Math.PI / 180;
+        this.recommendedV = Math.round(2 * Math.atan(Math.tan(recHRad / 2) / ar) * 180 / Math.PI);
+
+        if (this.setup === 'triple') {
+          this.totalWrap = Math.min(270, Math.round(this.realH + 2 * this.sideAngle));
+        } else {
+          this.totalWrap = 0;
+        }
+
+        this.warning = '';
+        if (d < 40) this.warning = 'Distancia muy corta: puede causar fatiga visual. Lo habitual son 50–90 cm.';
+        else if (d > 120 && this.setup === 'single') this.warning = 'Distancia grande para un monitor único: el FOV real será muy reducido.';
+        else if (this.realH > 110) this.warning = 'FOV real muy alto: distorsión perceptible en los bordes con un solo monitor.';
+
+        const expLabel = { principiante: 'principiante', intermedio: 'intermedio', pro: 'profesional' }[this.experience];
+        const typeLabel = { carreras: 'carreras', rally: 'rally', flight: 'simulación de vuelo' }[this.racingType];
+        let extra = '';
+        if (this.experience === 'pro') extra = ' Para máxima precisión, mantén el FOV real (1:1).';
+        else if (this.experience === 'principiante') extra = ' Más visión periférica te ayudará mientras te acostumbras.';
+        if (this.racingType === 'rally') extra += ' Rally se beneficia de un FOV mayor para curvas cerradas.';
+        if (this.racingType === 'flight') extra += ' En vuelo, FOVs más bajos refuerzan la sensación de cockpit.';
+        this.recommendation = `Para ${typeLabel} a nivel ${expLabel}, ${this.recommendedH}° horizontal es un buen punto de partida.${extra}`;
+
+        this.svg = this.renderSvg();
+      },
+
+      renderSvg() {
+        const W = 480, H = 360;
+        const headX = W / 2, headY = H - 40;
+        const d = Math.max(1, Number(this.seatDistance));
+        const w = Math.max(1, Number(this.monitorWidth));
+        const scale = Math.min((H - 80) / (d * 1.2), (W - 60) / (w * 1.5));
+        const ds = d * scale;
+        const ws = w * scale;
+        const monY = headY - ds;
+
+        const realRad = this.realH * Math.PI / 180;
+        const recRad = this.recommendedH * Math.PI / 180;
+        const coneLen = ds * 1.4;
+        const realLx = headX - Math.sin(realRad / 2) * coneLen;
+        const realRx = headX + Math.sin(realRad / 2) * coneLen;
+        const realY = headY - Math.cos(realRad / 2) * coneLen;
+        const recLx = headX - Math.sin(recRad / 2) * coneLen;
+        const recRx = headX + Math.sin(recRad / 2) * coneLen;
+        const recY = headY - Math.cos(recRad / 2) * coneLen;
+
+        let monitors = '';
+        if (this.setup === 'single') {
+          monitors = `<rect x="${headX - ws/2}" y="${monY - 4}" width="${ws}" height="8" rx="2" fill="#0891b2" />`;
+        } else {
+          const ang = this.sideAngle * Math.PI / 180;
+          const cx1 = headX - ws/2, cx2 = headX + ws/2;
+          const sx1 = cx1 - Math.cos(ang) * ws, sy1 = monY + Math.sin(ang) * ws;
+          const sx2 = cx2 + Math.cos(ang) * ws, sy2 = monY + Math.sin(ang) * ws;
+          monitors = `
+            <rect x="${headX - ws/2}" y="${monY - 4}" width="${ws}" height="8" rx="2" fill="#0891b2" />
+            <line x1="${cx1}" y1="${monY}" x2="${sx1}" y2="${sy1}" stroke="#0891b2" stroke-width="8" stroke-linecap="round" />
+            <line x1="${cx2}" y1="${monY}" x2="${sx2}" y2="${sy2}" stroke="#0891b2" stroke-width="8" stroke-linecap="round" />
+          `;
+        }
+
+        return `
+          <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+            <defs>
+              <linearGradient id="cone" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.05" />
+              </linearGradient>
+            </defs>
+            <polygon points="${headX},${headY} ${realLx},${realY} ${realRx},${realY}" fill="url(#cone)" stroke="#06b6d4" stroke-width="1.5" />
+            <polygon points="${headX},${headY} ${recLx},${recY} ${recRx},${recY}" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.7" />
+            ${monitors}
+            <circle cx="${headX}" cy="${headY}" r="10" fill="#1f2937" stroke="#06b6d4" stroke-width="2" />
+            <text x="${headX}" y="${headY + 28}" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.6">piloto</text>
+            <line x1="${headX + 14}" y1="${headY}" x2="${headX + 14}" y2="${monY}" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.4" />
+            <text x="${headX + 22}" y="${(headY + monY)/2}" font-size="11" fill="currentColor" opacity="0.7">${this.seatDistance} cm</text>
+          </svg>
+        `;
+      }
+    }));
+  });
+</script>
