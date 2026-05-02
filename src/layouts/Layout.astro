@@ -52,6 +52,43 @@ const fullCanonical = canonical || siteUrl + Astro.url.pathname;
     {hreflangs.map(h => <link rel="alternate" hreflang={h.lang} href={h.href} />)}
     {hreflangs.length > 0 && <link rel="alternate" hreflang="x-default" href={hreflangs[0].href} />}
 
+    <!-- Organization + WebSite schema (presente en todas las páginas) -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": siteUrl + "/#organization",
+          "name": "ApexRig",
+          "url": siteUrl,
+          "logo": {
+            "@type": "ImageObject",
+            "url": siteUrl + "/favicon.svg",
+            "width": 512,
+            "height": 512
+          },
+          "description": "Guía de simracing en español: equipamiento, calculadoras y comparativas.",
+          "sameAs": [],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "email": "apexrig2026@gmail.com",
+            "contactType": "customer support",
+            "areaServed": "ES",
+            "availableLanguage": ["Spanish", "English"]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": siteUrl + "/#website",
+          "url": siteUrl,
+          "name": "ApexRig",
+          "description": "Tu guía completa de simracing",
+          "publisher": { "@id": siteUrl + "/#organization" },
+          "inLanguage": "es-ES"
+        }
+      ]
+    })} />
+
     <title>{title} | ApexRig</title>
 
     <!-- Google Analytics 4 -->

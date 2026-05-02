@@ -159,6 +159,88 @@ const featuredProducts = products.slice(0, 6);
     </div>
   </section>
 
+  <!-- FAQ con FAQPage schema para rich snippets -->
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 reveal">
+    <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-10">
+      <span class="bg-gradient-to-r from-cyan-500 to-blue-600 dark:from-cyan-400 dark:to-blue-500 bg-clip-text text-transparent">Preguntas frecuentes</span>
+    </h2>
+
+    <div class="space-y-3">
+      <details class="group bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
+        <summary class="cursor-pointer list-none flex items-center justify-between font-semibold text-gray-900 dark:text-white">
+          <span>¿Qué necesito para empezar en simracing?</span>
+          <span class="text-cyan-600 dark:text-cyan-400 transition-transform group-open:rotate-45 text-2xl leading-none">+</span>
+        </summary>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+          <p>Tres cosas: un <strong>volante con force feedback</strong> (mínimo Logitech G923 o Thrustmaster T248), unos <strong>pedales</strong> (los del propio volante sirven para empezar), y un <strong>soporte o cockpit</strong> que mantenga todo firme. Software gratis: Assetto Corsa con mods o iRacing (suscripción). Con eso ya tienes una experiencia simracing completa por unos 400-600€.</p>
+        </div>
+      </details>
+
+      <details class="group bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
+        <summary class="cursor-pointer list-none flex items-center justify-between font-semibold text-gray-900 dark:text-white">
+          <span>¿Cuál es el mejor volante calidad-precio en 2026?</span>
+          <span class="text-cyan-600 dark:text-cyan-400 transition-transform group-open:rotate-45 text-2xl leading-none">+</span>
+        </summary>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+          <p>Para principiantes (&lt;400€) el <strong>Logitech G923</strong>. Para mid-range, el <strong>Fanatec CSL DD</strong> (Direct Drive a 449€) ofrece la mejor relación calidad-precio del mercado. Más detalles en <a href="/blog/mejor-volante-simracing-calidad-precio-2026" class="text-cyan-600 dark:text-cyan-400 hover:underline">nuestra guía completa de volantes 2026</a>.</p>
+        </div>
+      </details>
+
+      <details class="group bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
+        <summary class="cursor-pointer list-none flex items-center justify-between font-semibold text-gray-900 dark:text-white">
+          <span>¿Qué FOV debo usar en simracing?</span>
+          <span class="text-cyan-600 dark:text-cyan-400 transition-transform group-open:rotate-45 text-2xl leading-none">+</span>
+        </summary>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+          <p>El FOV correcto depende de la <strong>distancia a tu monitor</strong> y del <strong>ancho de la pantalla</strong>. La fórmula es <code>FOV = 2 · arctan((ancho/2) / distancia)</code>. Para un monitor de 27" (60cm de ancho) a 70cm de distancia, el FOV real es ≈ 50°. Usa nuestra <a href="/calculadora-fov" class="text-cyan-600 dark:text-cyan-400 hover:underline">calculadora de FOV</a> para tu configuración exacta.</p>
+        </div>
+      </details>
+
+      <details class="group bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
+        <summary class="cursor-pointer list-none flex items-center justify-between font-semibold text-gray-900 dark:text-white">
+          <span>¿Belt drive o Direct Drive? ¿Cuál es la diferencia?</span>
+          <span class="text-cyan-600 dark:text-cyan-400 transition-transform group-open:rotate-45 text-2xl leading-none">+</span>
+        </summary>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+          <p>El <strong>belt drive</strong> usa correas para transmitir la fuerza del motor al volante (G923, T300). Funciona pero filtra detalles. El <strong>direct drive</strong> conecta el motor directamente al eje (CSL DD, Simucube): sientes texturas del asfalto, microcorrecciones y cargas reales. La diferencia se nota desde el primer minuto. Si tu presupuesto llega a 450€, ve a Direct Drive.</p>
+        </div>
+      </details>
+
+      <details class="group bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
+        <summary class="cursor-pointer list-none flex items-center justify-between font-semibold text-gray-900 dark:text-white">
+          <span>¿Necesito triple monitor o vale con uno?</span>
+          <span class="text-cyan-600 dark:text-cyan-400 transition-transform group-open:rotate-45 text-2xl leading-none">+</span>
+        </summary>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+          <p>Para empezar y para el 90% de pilotos amateur, un <strong>monitor único de 27"–32"</strong> es más que suficiente. El triple monitor da inmersión y mejor referencia espacial en curvas, pero requiere PC potente y espacio. La alternativa es <strong>VR</strong>, que da más inmersión que triple a menor coste. Recomendamos triple solo si compites en serio o tienes presupuesto holgado.</p>
+        </div>
+      </details>
+
+      <details class="group bg-white dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
+        <summary class="cursor-pointer list-none flex items-center justify-between font-semibold text-gray-900 dark:text-white">
+          <span>¿Por qué los pedales con load cell son tan importantes?</span>
+          <span class="text-cyan-600 dark:text-cyan-400 transition-transform group-open:rotate-45 text-2xl leading-none">+</span>
+        </summary>
+        <div class="mt-3 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+          <p>Los pedales básicos miden el <strong>recorrido</strong> (cuánto los pisas). Los pedales con load cell miden la <strong>fuerza real</strong> que aplicas, igual que en un coche real. Eso permite frenar de forma consistente sesión tras sesión, en lugar de adivinar. Es el upgrade que más mejora los tiempos de vuelta de cualquier piloto serio.</p>
+        </div>
+      </details>
+    </div>
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "¿Qué necesito para empezar en simracing?", "acceptedAnswer": { "@type": "Answer", "text": "Tres cosas: un volante con force feedback (mínimo Logitech G923 o Thrustmaster T248), unos pedales, y un soporte o cockpit que mantenga todo firme. Con eso ya tienes una experiencia simracing completa por unos 400-600€." }},
+        { "@type": "Question", "name": "¿Cuál es el mejor volante calidad-precio en 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Para principiantes el Logitech G923. Para mid-range, el Fanatec CSL DD (Direct Drive a 449€) ofrece la mejor relación calidad-precio del mercado." }},
+        { "@type": "Question", "name": "¿Qué FOV debo usar en simracing?", "acceptedAnswer": { "@type": "Answer", "text": "El FOV correcto depende de la distancia a tu monitor y del ancho de la pantalla. Para un monitor de 27 pulgadas (60cm de ancho) a 70cm de distancia, el FOV real es aproximadamente 50 grados." }},
+        { "@type": "Question", "name": "¿Belt drive o Direct Drive? ¿Cuál es la diferencia?", "acceptedAnswer": { "@type": "Answer", "text": "El belt drive usa correas para transmitir la fuerza del motor al volante. El direct drive conecta el motor directamente al eje, permitiendo sentir texturas del asfalto, microcorrecciones y cargas reales. La diferencia se nota desde el primer minuto." }},
+        { "@type": "Question", "name": "¿Necesito triple monitor o vale con uno?", "acceptedAnswer": { "@type": "Answer", "text": "Para empezar y para el 90% de pilotos amateur, un monitor único de 27 a 32 pulgadas es suficiente. El triple monitor da más inmersión pero requiere PC potente y espacio." }},
+        { "@type": "Question", "name": "¿Por qué los pedales con load cell son tan importantes?", "acceptedAnswer": { "@type": "Answer", "text": "Los pedales con load cell miden la fuerza real que aplicas, igual que en un coche real. Eso permite frenar de forma consistente, mejorando los tiempos de vuelta más que cualquier otro upgrade." }}
+      ]
+    })} />
+  </section>
+
   <script is:inline>
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
