@@ -17,6 +17,164 @@ const DEFAULT_DATE = '2026-04-15';
 
 export const articles: Article[] = [
   {
+    id: 'iracing-vs-assetto-corsa-competizione',
+    title: 'iRacing vs Assetto Corsa Competizione: ¿cuál elegir en 2026?',
+    lang: 'es',
+    excerpt: 'Comparativa completa de los dos simuladores más serios del mercado. Física, contenido, comunidad, precio y curva de aprendizaje analizados al detalle.',
+    category: 'Análisis',
+    readTime: '11 min',
+    image: 'https://images.unsplash.com/photo-1493238792000-8113da705763?w=1600&h=800&fit=crop&auto=format',
+    publishedAt: '2026-05-02',
+    content: `
+      <h2>Resumen rápido</h2>
+      <p>Si quieres <strong>competir online en serio</strong>, con un sistema de licencias que premia conducción limpia y campeonatos oficiales todo el año: <strong>iRacing</strong>. Si prefieres la <strong>mejor física GT3/GT4 del mercado</strong>, compra única y un buen offline + multiplayer casual: <strong>Assetto Corsa Competizione (ACC)</strong>. Los dos son excelentes; la decisión depende más de tu objetivo que de la calidad técnica.</p>
+
+      <h2>Modelo de negocio: el primer filtro</h2>
+      <p><strong>iRacing</strong> es suscripción: 13€/mes el plan básico, más el coste extra de coches y circuitos (de 12 a 15$ cada uno). Un setup competitivo puede costarte 200-400€ de contenido. La gran ventaja: actualización continua, contenido nuevo cada trimestre.</p>
+      <p><strong>ACC</strong> es compra única (~30€) más DLCs sueltos. El base game incluye todo lo necesario para empezar y cubre 4 temporadas Blancpain/SRO. DLCs añaden circuitos modernos pero no son indispensables. Coste total para divertirte: 50-80€.</p>
+      <p><strong>Ganador para presupuesto ajustado:</strong> ACC. <strong>Ganador para inversión a largo plazo:</strong> iRacing si planeas darle muchas horas.</p>
+
+      <h2>Física y feedback</h2>
+      <p>Los dos están entre los <strong>top 3 simuladores</strong> en cuanto a realismo. Las diferencias son sutiles pero importantes:</p>
+      <ul>
+        <li><strong>iRacing</strong>: física más "predictible". Los coches se comportan de forma muy consistente vuelta a vuelta. El neumático es preciso pero algo "frío". El FFB transmite mucha información de la suspensión.</li>
+        <li><strong>ACC</strong>: física más "viva". Notas más el peso del coche, las transferencias de carga son brutales. Es más exigente porque pequeños errores se castigan, pero la sensación de pilotar es superior.</li>
+      </ul>
+      <p>Si vienes de juegos arcade o casuales, <strong>iRacing es más fácil de coger</strong>. ACC tiene una curva de aprendizaje más empinada pero recompensa más cuando dominas un coche.</p>
+
+      <h2>Contenido y categorías</h2>
+      <p><strong>iRacing</strong>: prácticamente todo. F1, NASCAR, IndyCar, Le Mans Hypercar, GT3, GT4, Touring, dirt oval, rallycross, karts, históricos. Si te gusta cualquier categoría de motor, está. <strong>+30 circuitos</strong> escaneados con láser de altísima precisión.</p>
+      <p><strong>ACC</strong>: solo GT (GT3 + GT4 + GT2 + Cup) sobre los circuitos del campeonato Blancpain/SRO. Profundidad enorme pero sin variedad. <strong>~25 circuitos</strong>, menos en cantidad pero igual de calidad.</p>
+      <p>Si vives para los GT3, ACC es insuperable. Para todo lo demás, iRacing.</p>
+
+      <h2>Multiplayer</h2>
+      <p>Aquí iRacing gana por goleada. Su <strong>sistema de licencias y rating</strong> (iR + SR) hace que cada carrera te empareje con pilotos de tu nivel. Carreras oficiales 24/7, salidas cada hora, sistema antitrampas, replays, telemetría. Es lo más cerca que hay del esports profesional.</p>
+      <p>ACC tiene multiplayer pero menos pulido. Servidores privados, partidas casuales, ligas organizadas por la comunidad. Funciona bien pero el matchmaking automático es más débil.</p>
+      <p><strong>Para quien busca competición seria, iRacing no tiene rival.</strong> Para quien quiere "echar carreras con amigos", ACC sobra.</p>
+
+      <h2>Comunidad y soporte</h2>
+      <p><strong>iRacing</strong>: comunidad más profesional, ligas con sponsors, eSeries de F1 y NASCAR semi-oficiales. Foros activos. Atención al cliente decente.</p>
+      <p><strong>ACC</strong>: comunidad GT3 muy apasionada. Servidores Discord enormes. Mods limitados (al ser Unreal Engine no es modeable como Assetto Corsa original).</p>
+
+      <h2>Requisitos técnicos</h2>
+      <p>Ambos corren bien en PC modernos pero ACC es más exigente:</p>
+      <ul>
+        <li><strong>iRacing</strong>: motor antiguo pero optimizado. Va bien hasta en PCs de gama media. Triple monitor a 144Hz lo aguanta cualquier RTX 3060.</li>
+        <li><strong>ACC</strong>: Unreal Engine 4. A 1440p en single monitor con todo en alto pide RTX 3070 mínimo. Triple monitor a 4K = RTX 4080+.</li>
+      </ul>
+
+      <h2>Curva de aprendizaje</h2>
+      <p>Para alguien que nunca ha pilotado simracing:</p>
+      <ul>
+        <li><strong>iRacing</strong>: 20-30 horas hasta sentirte cómodo. El sistema de licencias te obliga a empezar lento (rookie con coches "fáciles").</li>
+        <li><strong>ACC</strong>: 30-50 horas. Los GT3 son coches difíciles, exigentes con la frenada y muy intolerantes con errores de gas.</li>
+      </ul>
+      <p>Curiosamente, los pilotos que empiezan con ACC suelen mejorar más rápido cuando luego prueban iRacing — están acostumbrados a la exigencia.</p>
+
+      <h2>¿Cuál te conviene?</h2>
+      <p><strong>Compra iRacing si:</strong></p>
+      <ul>
+        <li>Tu objetivo es competición online seria con sistema de rating</li>
+        <li>Te interesan múltiples categorías (F1, NASCAR, GT, dirt, históricos)</li>
+        <li>No te importa pagar mensualidad + DLCs</li>
+        <li>Tu PC es modesto (rinde mejor que ACC)</li>
+      </ul>
+      <p><strong>Compra ACC si:</strong></p>
+      <ul>
+        <li>Solo te interesan los GT3 / Blancpain</li>
+        <li>Quieres la mejor física de coche / sensación de conducción</li>
+        <li>Prefieres compra única sin compromisos mensuales</li>
+        <li>Tienes PC potente para sacarle el jugo gráfico</li>
+      </ul>
+
+      <h2>La opción híbrida</h2>
+      <p>Muchos pilotos serios tienen <strong>ambos</strong> y los usan para distintas cosas: ACC para sesiones inmersivas de GT3 con mandos amigos, iRacing para competición seria oficial. La inversión combinada (~150€ inicial + 13€/mes) es razonable si te dedicas al simracing varias horas a la semana.</p>
+
+      <h2>Veredicto</h2>
+      <p>Como redacción, en 2026 recomendamos <strong>empezar por ACC</strong> a quien sea novato — es más barato, te enseña a pilotar coches difíciles desde el principio, y la inversión inicial es baja. Cuando lleves 3-6 meses y quieras dar el salto a competición seria, añade iRacing y aprovecha tu base sólida de pilotaje.</p>
+    `
+  },
+  {
+    id: 'cuanto-cuesta-empezar-simracing-2026',
+    title: 'Cuánto cuesta empezar en simracing en 2026: presupuestos reales',
+    lang: 'es',
+    excerpt: 'Análisis del coste real de un setup de simracing por niveles: básico, intermedio y avanzado. Sin tonterías, con productos concretos y precios actualizados.',
+    category: 'Guía',
+    readTime: '9 min',
+    image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1600&h=800&fit=crop&auto=format',
+    publishedAt: '2026-05-02',
+    content: `
+      <h2>La pregunta del millón</h2>
+      <p>Antes de meter dinero en un setup, todo el mundo se pregunta lo mismo: <em>"¿cuánto me va a costar realmente esto?"</em>. La respuesta honesta es <strong>"depende"</strong>, pero no más de lo necesario. Aquí van presupuestos reales por nivel, con productos concretos que funcionan, sin recomendaciones infladas para sacarte más comisión.</p>
+
+      <h2>Setup mínimo viable: 400-600€</h2>
+      <p>Lo justo para tener una experiencia simracing real. Cero compromiso de calidad de force feedback, pero suficiente para ver si el hobby te engancha.</p>
+      <ul>
+        <li><strong>Volante + pedales</strong>: Logitech G923 (~349€) — el clásico entry-level con TRUEFORCE</li>
+        <li><strong>Soporte</strong>: Next Level Wheel Stand (~129€) — plegable, portable</li>
+        <li><strong>Software</strong>: Assetto Corsa (~10€ en sales) o iRacing (suscripción aparte)</li>
+        <li><strong>Asiento</strong>: la silla de tu escritorio, perfectamente válida para empezar</li>
+      </ul>
+      <p><strong>Total: ~480-490€</strong> + lo que pagues por software.</p>
+      <p>A este nivel ya puedes hacer carreras decentes en cualquier juego. Notarás muchas limitaciones (FFB básico, pedales sin load cell), pero entiendes lo que es el simracing.</p>
+
+      <h2>Setup intermedio: 1.000-1.500€</h2>
+      <p>El sweet spot del simracing amateur. Aquí entras en territorio de Direct Drive y pedales con load cell, lo que cambia radicalmente la experiencia.</p>
+      <ul>
+        <li><strong>Base + volante</strong>: Fanatec CSL DD 5Nm + llanta P1 (~600€ pack)</li>
+        <li><strong>Pedales</strong>: Fanatec ClubSport V3 (~399€) con load cell de 90kg</li>
+        <li><strong>Cockpit</strong>: GT Omega Artemis (~499€) — acero, ajustable, robusto</li>
+        <li><strong>Asiento</strong>: incluido en el cockpit</li>
+      </ul>
+      <p><strong>Total: ~1.500€</strong>.</p>
+      <p>Con esto puedes competir online de forma seria, sentir cargas reales del coche, y el equipo te durará 5+ años sin necesidad de mejorar nada salvo capricho. <strong>Es el setup que recomendamos a la mayoría</strong>.</p>
+
+      <h2>Setup avanzado / competitivo: 2.500-4.000€</h2>
+      <p>Para pilotos serios que compiten en ligas o tienen presupuesto para no escatimar.</p>
+      <ul>
+        <li><strong>Base Direct Drive premium</strong>: Fanatec ClubSport DD+ (~1.300€) o Simucube 2 Sport (~1.200€)</li>
+        <li><strong>Llanta</strong>: Fanatec Formula V2.5 X (~600€) o BMW GT2 (~500€)</li>
+        <li><strong>Pedales pro</strong>: Heusinkveld Sprint (~600€) o Asetek Forte (~700€)</li>
+        <li><strong>Cockpit aluminio</strong>: Sim-Lab P1-X (~700€) o Trak Racer TR8 (~600€)</li>
+        <li><strong>Asiento racing</strong>: Sparco / OMP / RECARO (~300-500€) — opcional, pero notas la diferencia</li>
+      </ul>
+      <p><strong>Total: ~3.000-3.500€</strong>.</p>
+      <p>A este nivel estás en el <strong>top 5%</strong> de pilotos amateur del mundo en cuanto a equipamiento. La sensación es indistinguible de un coche real para el 95% de pilotos.</p>
+
+      <h2>Costes ocultos que casi nadie menciona</h2>
+      <p>Cuando calcules tu presupuesto real, no olvides:</p>
+      <ul>
+        <li><strong>Monitor</strong>: si tu pantalla actual es básica, considera un 27" 1440p 144Hz (200-300€). Para triple monitor, multiplica por 3 + soportes (1.000-1.500€).</li>
+        <li><strong>PC</strong>: simracing moderno pide RTX 3060 mínimo (700-900€ todo el equipo si no tienes uno).</li>
+        <li><strong>Software</strong>: iRacing 13€/mes + DLCs (~200€ primer año). ACC 30€ una vez. AC 10€ + mods gratis.</li>
+        <li><strong>Accesorios</strong>: alfombra antideslizante (50€), regleta multipistas (30€), bridas y organizadores cables (10€).</li>
+        <li><strong>Cascos / mando volante</strong>: si vas en serio, micrófono decente para Discord (50€), opcional cascos (50-200€).</li>
+      </ul>
+
+      <h2>Estrategia de inversión recomendada</h2>
+      <p>Si tienes presupuesto para 1.500€ pero estás dudando, este es el orden óptimo de gasto:</p>
+      <ol>
+        <li>Setup básico (~500€) — empieza ya, no esperes</li>
+        <li>Tras 3-6 meses: <strong>actualiza pedales</strong> a load cell antes que el volante. Cambio enorme en sensación y tiempos.</li>
+        <li>Tras 12 meses: <strong>actualiza la base</strong> a Direct Drive si sigues enganchado.</li>
+        <li>Cockpit y monitor: lo que esté en último orden si todavía cabes en el setup actual.</li>
+      </ol>
+
+      <h2>Lo que NO necesitas (todavía)</h2>
+      <ul>
+        <li>Triple monitor o VR — un solo monitor decente es suficiente los primeros 1-2 años</li>
+        <li>Asiento racing carísimo — cualquier silla cómoda vale, hasta que estés en el setup pro</li>
+        <li>Volante removible quick release — bonito pero innecesario los primeros años</li>
+        <li>Shifter H-pattern — solo si juegas históricos / rally regularmente</li>
+        <li>Handbrake — solo para rally / drift</li>
+      </ul>
+
+      <h2>Conclusión</h2>
+      <p>Empezar en simracing no requiere arruinarte. Con <strong>500€</strong> tienes una experiencia real. Con <strong>1.500€</strong> tienes un setup que te sirve para competir online en serio durante años. Más allá de eso son refinamientos cada vez menos perceptibles.</p>
+      <p>Lo importante: empieza con lo justo, prueba, y mejora cuando tengas claro qué te falta. <strong>Comprar caro de entrada es el error nº 1 que comete todo principiante.</strong></p>
+    `
+  },
+  {
     id: 'logitech-g923-vs-thrustmaster-t300',
     title: 'Logitech G923 vs Thrustmaster T300 RS GT: ¿cuál comprar en 2026?',
     lang: 'es',
